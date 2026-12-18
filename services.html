@@ -23,7 +23,39 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <canvas id="canvas-cursor" aria-hidden="true"></canvas>
 
-<!--HEADER-->
+  <!-- ===================== HEADER (shared) ===================== -->
+  <header class="site-header">
+    <nav class="nav" data-glow data-tone="light" aria-label="Primary">
+      <a class="nav__brand" href="index.html" aria-label="Bento Noir — home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Bento Noir</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li class="has-dropdown">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="works-menu">
+            Works
+            <svg class="chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.75L5 6.75L8 3.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown" id="works-menu">
+            <ul>
+              <li><a href="works.html#noir-commerce"><span class="d-idx">01</span><span class="d-name">Noir commerce</span><span class="d-meta">E-commerce</span></a></li>
+              <li><a href="works.html#brutal-portfolio"><span class="d-idx">02</span><span class="d-name">Brutal portfolio</span><span class="d-meta">Architecture</span></a></li>
+              <li><a href="works.html#editorial-journal"><span class="d-idx">03</span><span class="d-name">Editorial journal</span><span class="d-meta">Publication</span></a></li>
+              <li><a href="works.html#studio-index"><span class="d-idx">04</span><span class="d-name">Studio index</span><span class="d-meta">Internal tool</span></a></li>
+            </ul>
+            <a class="dropdown__all" href="works.html"><span>View all works</span><span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ul>
+
+      <a class="nav__cta" href="works.html#start" data-magnetic="0.22">Start</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+  </header>
 
   <main id="main">
 
@@ -350,9 +382,99 @@
       </div>
     </section>
 
-<!--CTA-->
+    <!-- ===================== CLOSING CTA (dark sheet) ===================== -->
+    <section class="section section--sheet cta" data-theme="dark" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="wrap cta__inner">
+        <p class="status-chip tag" data-reveal>
+          <span class="status-dot" data-live aria-hidden="true"></span>
+          <span data-studio="status">Status: Open for projects</span>
+        </p>
+        <h2 class="cta__title" id="cta-title" data-lines>
+          <span class="line"><span class="line__inner" style="--i:0">Ready to cut the noise.</span></span>
+          <span class="line"><span class="line__inner" style="--i:1">Start the fight.</span></span>
+        </h2>
+        <p class="cta__lede" data-reveal style="--d: 200ms">Tell us what you're building. You'll get a written scope, a fixed price and a start date within 48 hours.</p>
+        <div class="cta__actions" data-reveal style="--d: 300ms">
+          <a class="btn btn--solid" href="works.html#start" data-magnetic="0.3">
+            <span class="btn__label">Start a Project</span>
+            <span class="btn__icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <a class="btn btn--ghost" href="works.html#start" data-studio="mailto" data-subject="Intro call — Bento Noir" data-magnetic="0.3">
+            <span class="btn__label">Book a Call</span>
+            <span class="btn__dot" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-<!--FOOTER-->
+  <!-- ===================== FOOTER (shared) ===================== -->
+  <footer class="section site-footer" data-theme="dark">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="nav__brand" href="index.html" aria-label="Bento Noir — home">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>Bento Noir</span>
+          </a>
+          <p>Boutique web design &amp; interface studio. Bespoke static sites, landings and UI systems, built without templates.</p>
+          <span class="tag" style="display:inline-flex;align-items:center;gap:10px">
+            <span class="status-dot" data-live aria-hidden="true"></span>
+            <span data-studio="status-short">Open for projects</span>
+          </span>
+        </div>
+
+        <nav class="footer__col" aria-label="Pages">
+          <h3 class="tag">Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" aria-current="page">Services &amp; Rates</a></li>
+            <li><a href="process.html">Process &amp; Flow</a></li>
+            <li><a href="works.html">Works &amp; Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h3 class="tag">Studio</h3>
+          <ul>
+            <li><a href="works.html#start">Start a project</a></li>
+            <li><a href="services.html#rates">Rates</a></li>
+            <li><a href="works.html#faq">FAQ</a></li>
+            <li><a href="#" data-studio="email">hello@bentonoir.studio</a></li>
+          </ul>
+        </div>
+
+        <form class="newsletter" data-newsletter data-endpoint="" novalidate>
+          <h3 class="tag">Newsletter</h3>
+          <p class="body-s">One dispatch a month on type, interaction and performance. No noise.</p>
+          <div class="newsletter__field">
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="you@studio.com" autocomplete="email" required>
+            <button type="submit" aria-label="Subscribe">
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M10 6 6.5 2.5M10 6 6.5 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">Bento Noir</div>
+
+      <div class="footer__legal tag">
+        <span>© <span data-year>2026</span> Bento Noir Studio — Crafted by hand</span>
+        <ul>
+          <!-- TODO: point these at real legal pages -->
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Imprint</a></li>
+          <li><a href="#top">Back to top ↑</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
