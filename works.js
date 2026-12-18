@@ -2,11 +2,12 @@
    BENTO NOIR — Works & Contact page
    01 Case-study data       04 Deep links (works.html#slug)
    02 Gallery + filters     05 FAQ accordion
-   03 Modal (native dialog) 06 Guided onboarding form
+   03 Modal (native dialog)
+   The contact form (Bootstrap 5 + Netlify) lives in contact.js.
    ===================================================================== */
 (() => {
   'use strict';
-  const { STUDIO, observeReveal, bindMagnetic, reduceMotion } = window.BN;
+  const { observeReveal, reduceMotion } = window.BN;
 
   /* ---------------------------------------------------------------
      01 · Case studies — placeholder content; swap copy, specs and
@@ -115,9 +116,7 @@
         </div>
       </article>`).join('');
 
-    const cats = [['all', 'All']].concat(
-      [...new Map(CASES.map((c) => [c.cat, c.catLabel])).entries()]
-    );
+    const cats = [['all', 'All']].concat([...new Map(CASES.map((c) => [c.cat, c.catLabel])).entries()]);
     filtersEl.innerHTML = cats.map(([key, label]) => {
       const n = key === 'all' ? CASES.length : CASES.filter((c) => c.cat === key).length;
       return `<button class="chip" type="button" aria-pressed="${key === 'all'}" data-filter="${key}">${label} <span class="count">${pad(n)}</span></button>`;
@@ -265,157 +264,4 @@
       });
     });
   }
-
-  /* ---------------------------------------------------------------
-     06 · Guided onboarding form
-     Static by default: builds a brief and opens the visitor's email
-     client. Set data-endpoint on the <form> to POST it instead
-     (Formspree, Netlify Forms, a serverless function…).
-     --------------------------------------------------------------- */
-  const section = document.querySelector('.onboard');
-  const panel = document.querySelector('[data-onboard]');
-  if (!panel) return;
-  const form = panel.querySelector('form');
-  const sets = Array.from(form.querySelectorAll('[data-fieldset]'));
-  const labels = Array.from(document.querySelectorAll('[data-step-label]'));
-  const back = form.querySelector('[data-back]');
-  const next = form.querySelector('[data-next]');
-  const nextLabel = form.querySelector('[data-next-label]');
-  const stepCount = form.querySelector('[data-step-count]');
-  const progress = form.querySelector('[data-progress]');
-  const briefEl = panel.querySelector('[data-brief]');
-  const sendBtn = panel.querySelector('[data-send-brief]');
-  let step = 0;
-
-  // Prefill from services.html (?tier=boutique&addons=shader,scroll)
-  const params = new URLSearchParams(location.search);
-  const tier = params.get('tier');
-  if (tier) {
-    const r = form.querySelector(`input[name="tier"][value="${CSS.escape(tier)}"]`);
-    if (r) r.checked = true;
-  }
-  (params.get('addons') || '').split(',').filter(Boolean).forEach((a) => {
-    const cb = form.querySelector(`input[name="addons"][value="${CSS.escape(a)}"]`);
-    if (cb) cb.checked = true;
-  });
-
-  const showStep = (n, focus = true) => {
-    step = n;
-    sets.forEach((s, i) => s.classList.toggle('is-current', i === n));
-    labels.forEach((l, i) => {
-      l.classList.toggle('is-current', i === n);
-      l.classList.toggle('is-done', i < n);
-    });
-    back.hidden = n === 0;
-    nextLabel.textContent = n === sets.length - 1 ? 'Build my brief' : 'Continue';
-    stepCount.textContent = `Step ${n + 1} of ${sets.length}`;
-    progress.style.setProperty('--p', ((n + 1) / sets.length).toFixed(3));
-    if (focus) {
-      const first = sets[n].querySelector('input, select, textarea');
-      if (first) first.focus({ preventScroll: true });
-    }
-  };
-
-  const validate = (fs) => {
-    let ok = true;
-    fs.querySelectorAll('input, textarea, select').forEach((el) => {
-      const field = el.closest('.field');
-      const err = field && field.querySelector('.field__error');
-      if (!err) return;
-      let msg = '';
-      if (el.required && !el.value.trim()) msg = 'This field is required.';
-      else if (el.type === 'email' && el.value && !el.checkValidity()) msg = 'Please enter a valid email address.';
-      else if (el.type === 'url' && el.value && !/^https?:\/\/\S+\.\S+/.test(el.value)) msg = 'Use a full address, e.g. https://example.com';
-      err.textContent = msg;
-      field.classList.toggle('is-invalid', !!msg);
-      el.setAttribute('aria-invalid', String(!!msg));
-      if (msg && ok) { el.focus(); ok = false; }
-    });
-    return ok;
-  };
-
-  const collect = () => {
-    const d = new FormData(form);
-    return {
-      name: d.get('name'), email: d.get('email'), company: d.get('company') || '—', website: d.get('website') || '—',
-      role: d.get('role'), type: d.get('type'), tier: d.get('tier'), addons: d.getAll('addons'),
-      brief: d.get('brief'), budget: d.get('budget'), launch: d.get('launch'), source: d.get('source') || '—',
-    };
-  };
-
-  const briefText = (v) => [
-    `NEW PROJECT BRIEF — BENTO NOIR`,
-    ``,
-    `Name:     ${v.name}`,
-    `Email:    ${v.email}`,
-    `Company:  ${v.company}`,
-    `Website:  ${v.website}`,
-    `Role:     ${v.role}`,
-    ``,
-    `Type:     ${v.type}`,
-    `Tier:     ${v.tier}`,
-    `Add-ons:  ${v.addons.length ? v.addons.join(', ') : 'none'}`,
-    `Budget:   ${v.budget}`,
-    `Launch:   ${v.launch}`,
-    `Source:   ${v.source}`,
-    ``,
-    `What we're building:`,
-    v.brief,
-  ].join('\n');
-
-  const finish = async () => {
-    const v = collect();
-    const text = briefText(v);
-    briefEl.textContent = text;
-    sendBtn.href = `mailto:${STUDIO.email}?subject=${encodeURIComponent(`New project — ${v.company !== '—' ? v.company : v.name}`)}&body=${encodeURIComponent(text)}`;
-
-    const endpoint = form.dataset.endpoint;
-    if (endpoint) {
-      try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.statusText);
-        panel.querySelector('[data-done-title]').textContent = 'Sent. Talk soon.';
-        panel.querySelector('[data-done-text]').textContent = 'Your brief is with the studio. Expect a written scope, a fixed price and a start date within 48 hours. A copy is below.';
-        sendBtn.hidden = true;
-      } catch (err) {
-        panel.querySelector('[data-done-text]').textContent = 'We could not send it automatically. Please send it by email instead.';
-      }
-    }
-    section.classList.add('is-done');
-    bindMagnetic(panel);
-    const title = panel.querySelector('[data-done-title]');
-    title.tabIndex = -1;
-    title.focus({ preventScroll: true });
-  };
-
-  next.addEventListener('click', () => {
-    if (!validate(sets[step])) return;
-    if (step < sets.length - 1) showStep(step + 1);
-    else finish();
-  });
-  back.addEventListener('click', () => showStep(Math.max(0, step - 1)));
-  form.addEventListener('submit', (e) => { e.preventDefault(); next.click(); });
-  form.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
-      e.preventDefault();
-      next.click();
-    }
-  });
-
-  panel.querySelector('[data-copy-brief]').addEventListener('click', async (e) => {
-    const label = e.currentTarget.querySelector('.btn__label');
-    try {
-      await navigator.clipboard.writeText(briefEl.textContent);
-      label.textContent = 'Copied';
-    } catch {
-      label.textContent = 'Select & copy';
-    }
-    setTimeout(() => { label.textContent = 'Copy brief'; }, 1800);
-  });
-  panel.querySelector('[data-edit-brief]').addEventListener('click', () => {
-    section.classList.remove('is-done');
-    showStep(0);
-  });
-
-  showStep(0, false);
 })();

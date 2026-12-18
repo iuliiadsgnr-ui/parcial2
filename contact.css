@@ -1,0 +1,298 @@
+/* =====================================================================
+   BENTO NOIR — Contact form (works.html)
+   Bootstrap 5.3 classes re-skinned with Bento Noir tokens.
+   Load order: bootstrap.min.css → styles.css → contact.css
+   ---------------------------------------------------------------------
+   01 Bootstrap compatibility (keeps the rest of the page untouched)
+   02 Section layout
+   03 Bootstrap form tokens
+   04 Fields: label, control, select, check
+   05 Validation states
+   06 Actions, alert, success
+   07 Responsive (Bootstrap breakpoints: 576 / 768 / 992)
+   ===================================================================== */
+
+/* ---------- 01 · Bootstrap compatibility ---------- */
+/* Bootstrap's .h2/.h3/.h4 and dt rules would add margins/weight to our type */
+.h2, .h3, .h4 { margin-top: 0; margin-bottom: 0; }
+.specs dt, .contact__details dt { font-weight: 400; }
+
+/* Bootstrap .btn reads these variables on :hover / :active / :focus-visible.
+   Point them at our tokens so our buttons keep their own look. */
+.btn {
+  --bs-btn-border-width: 1px;
+  --bs-btn-border-color: transparent;
+  --bs-btn-focus-box-shadow: 0 0 0 3px rgba(143, 163, 145, 0.35);
+  --bs-btn-disabled-opacity: 0.4;
+  line-height: 1.2;
+}
+.btn--solid {
+  --bs-btn-hover-bg: var(--c-sage);
+  --bs-btn-hover-color: var(--c-porcelain);
+  --bs-btn-hover-border-color: var(--c-sage);
+  --bs-btn-active-bg: var(--c-sage);
+  --bs-btn-active-color: var(--c-porcelain);
+  --bs-btn-active-border-color: var(--c-sage);
+  border-color: transparent;
+}
+.btn--ghost {
+  --bs-btn-hover-bg: var(--surface-2);
+  --bs-btn-hover-color: currentColor;
+  --bs-btn-active-bg: var(--surface-2);
+  --bs-btn-active-color: currentColor;
+  --bs-btn-active-border-color: #8FA391;
+}
+
+/* ---------- 02 · Section layout ---------- */
+.contact .row { --bs-gutter-x: var(--col-gap); }
+.contact .row.g-5 { --bs-gutter-x: clamp(24px, 4vw, 64px); --bs-gutter-y: 40px; }
+
+.contact__aside {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+@media (min-width: 992px) {
+  .contact__aside { position: sticky; top: 110px; }
+}
+.contact__details {
+  display: grid;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+.contact__details div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact__details dt { padding-top: 2px; }
+.contact__details dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--fg);
+}
+.contact__details a { border-bottom: 1px solid var(--line); transition: color 0.3s, border-color 0.3s; }
+.contact__details a:hover { color: #A9BBAB; border-color: #8FA391; }
+
+.contact__panel {
+  position: relative;
+  padding: clamp(24px, 3.2vw, 44px);
+  border-radius: var(--r-lg);
+  background: var(--c-ink-2);
+  border: 1px solid var(--surface-line);
+  box-shadow: 0 50px 90px -60px rgba(0, 0, 0, 0.8);
+}
+.contact__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- 03 · Bootstrap form tokens (scoped to the section) ---------- */
+.contact {
+  --bs-body-color: var(--c-canvas);
+  --bs-body-bg: var(--c-ink-2);
+  --bs-secondary-color: #8A978C;
+  --bs-border-color: rgba(244, 241, 234, 0.14);
+  --bs-border-radius: 10px;
+  --bs-form-valid-color: #A9BBAB;
+  --bs-form-valid-border-color: #8FA391;
+  --bs-form-invalid-color: #D7A08F;
+  --bs-form-invalid-border-color: #C98E7C;
+  --bs-focus-ring-color: rgba(143, 163, 145, 0.22);
+  --field-bg: rgba(244, 241, 234, 0.035);
+  --field-bg-focus: rgba(244, 241, 234, 0.06);
+}
+
+/* ---------- 04 · Fields ---------- */
+.contact .form-label {
+  margin-bottom: 8px;
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact .form-label .opt { text-transform: none; letter-spacing: 0; opacity: 0.7; }
+.contact__count { font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+
+.contact .form-control,
+.contact .form-select {
+  min-height: 52px;
+  padding: 0 16px;
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--c-canvas);
+  background-color: var(--field-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.contact textarea.form-control {
+  min-height: 160px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+.contact .form-control::placeholder { color: rgba(138, 151, 140, 0.75); opacity: 1; }
+.contact .form-control:hover,
+.contact .form-select:hover { border-color: rgba(244, 241, 234, 0.26); }
+.contact .form-control:focus,
+.contact .form-select:focus {
+  color: var(--c-canvas);
+  background-color: var(--field-bg-focus);
+  border-color: #8FA391;
+  box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+  outline: 0;
+}
+.contact .form-control:-webkit-autofill {
+  -webkit-text-fill-color: var(--c-canvas);
+  -webkit-box-shadow: 0 0 0 1000px #262a27 inset;
+  caret-color: var(--c-canvas);
+}
+
+/* Select: porcelain chevron instead of Bootstrap's dark one */
+.contact .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23F4F1EA' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.4' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  padding-right: 44px;
+  background-position: right 16px center;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+.contact .form-select:invalid:not(:focus) { color: rgba(138, 151, 140, 0.9); }
+.contact .form-select option { background: var(--c-ink-2); color: var(--c-canvas); }
+
+/* Checkbox */
+.contact .form-check { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 12px; padding-left: 0; margin: 0; }
+.contact .form-check-input {
+  flex: none;
+  width: 20px; height: 20px;
+  margin: 1px 0 0;
+  float: none;
+  background-color: var(--field-bg);
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.contact .form-check-input:focus { border-color: #8FA391; box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+.contact .form-check-input:checked { background-color: var(--c-sage); border-color: var(--c-sage); }
+.contact .form-check-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.contact .form-check .invalid-feedback { flex-basis: 100%; padding-left: 32px; }
+
+/* ---------- 05 · Validation states ---------- */
+.contact .invalid-feedback {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--bs-form-invalid-color);
+}
+/* Replace Bootstrap's red / green icons with border + text (calmer) */
+.contact .was-validated .form-control:invalid,
+.contact .was-validated .form-control:valid,
+.contact .form-control.is-invalid,
+.contact .form-control.is-valid {
+  background-image: none;
+  padding-right: 16px;
+}
+.contact .was-validated .form-select:invalid:not([multiple]):not([size]),
+.contact .was-validated .form-select:valid:not([multiple]):not([size]) {
+  --bs-form-select-bg-icon: none;
+  padding-right: 44px;
+  background-image: var(--bs-form-select-bg-img);
+}
+.contact .was-validated .form-control:invalid,
+.contact .was-validated .form-select:invalid {
+  border-color: var(--bs-form-invalid-border-color);
+  background-color: rgba(215, 160, 143, 0.05);
+}
+.contact .was-validated .form-control:invalid:focus,
+.contact .was-validated .form-select:invalid:focus {
+  box-shadow: 0 0 0 3px rgba(215, 160, 143, 0.18);
+}
+.contact .was-validated .form-control:valid,
+.contact .was-validated .form-select:valid { border-color: rgba(143, 163, 145, 0.6); }
+.contact .was-validated .form-check-input:invalid { border-color: var(--bs-form-invalid-border-color); }
+.contact .was-validated .form-check-input:invalid ~ .form-check-label { color: var(--bs-form-invalid-color); }
+.contact .was-validated .form-check-input:valid { border-color: #8FA391; }
+.contact .was-validated .form-check-input:valid:checked { background-color: var(--c-sage); }
+.contact .was-validated .form-check-input:valid ~ .form-check-label { color: var(--fg-2); }
+
+/* ---------- 06 · Actions, alert, success ---------- */
+.contact__alert {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid rgba(215, 160, 143, 0.35);
+  border-radius: 10px;
+  background: rgba(215, 160, 143, 0.06);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #E7C3B7;
+}
+.contact__alert a { text-decoration: underline; text-underline-offset: 3px; }
+
+.contact__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.contact__actions .body-s { max-width: 34ch; font-size: 0.75rem; }
+.contact .btn.is-loading { pointer-events: none; opacity: 0.7; }
+.contact .btn.is-loading .btn__icon svg:first-child { animation: sendPulse 0.9s var(--ease-io) infinite; }
+@keyframes sendPulse { 50% { transform: translateX(4px); opacity: 0.4; } }
+
+.contact__success {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(12px, 2vw, 24px) 0;
+  outline: none;
+  animation: successIn 0.7s var(--ease-out);
+}
+.contact__success-mark {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  background: var(--c-sage);
+  color: var(--c-porcelain);
+}
+.contact__success .body-s { max-width: 46ch; }
+@keyframes successIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 07 · Responsive ---------- */
+/* < 576px: single column, full-width button */
+@media (max-width: 575.98px) {
+  .contact__panel { padding: 22px 18px; border-radius: 16px; }
+  .contact__head { margin-bottom: 22px; }
+  .contact__actions { flex-direction: column-reverse; align-items: stretch; }
+  .contact__actions .btn { width: 100%; justify-content: space-between; }
+  .contact__details div { grid-template-columns: 96px 1fr; }
+}
+/* 576–991px: panel sits under the intro, name/email pair up from 768px (col-md-6) */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .contact__aside { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__success { animation: none; }
+}

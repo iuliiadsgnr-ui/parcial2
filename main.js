@@ -18,8 +18,8 @@
      --------------------------------------------------------------- */
   const STUDIO = {
     open: true,                       // false → "Waitlist" everywhere
-    window: "Q4 · Q1 '27",            // booking window label
-    nextStart: '2026-11-16',          // ISO date of the next free sprint
+    window: "Q1 · Q2 '27",            // booking window label
+    nextStart: '2027-01-11',          // ISO date of the next free sprint
     slots: 2,                         // project slots left in the window
     email: 'hello@bentonoir.studio',  // placeholder — replace with the real inbox
   };
@@ -154,7 +154,7 @@
      06 · Section map: sheet transitions, header tone, theme lookup
      --------------------------------------------------------------- */
   const sections = Array.from(document.querySelectorAll('.section'));
-  let sectionMap = [];  // [{ top, bottom, dark }] in document coordinates
+  let sectionMap = [];
 
   const measureSections = () => {
     const sy = window.scrollY;
@@ -163,7 +163,6 @@
       return { top: r.top + sy, bottom: r.bottom + sy, dark: s.dataset.theme === 'dark' };
     });
   };
-  // Later sections overlap earlier ones (sheets), so the last match wins.
   const isDarkAt = (clientY) => {
     const y = clientY + window.scrollY;
     let dark = false;
@@ -187,7 +186,7 @@
     sheets.forEach((s, i) => {
       const top = s.getBoundingClientRect().top;
       const p = clamp(1 - top / vh);
-      const r = parseFloat(getComputedStyle(s).getPropertyValue('--sheet-r-max')) || (window.innerWidth < 761 ? 24 : 40);
+      const r = window.innerWidth < 761 ? 24 : 40;
       s.style.setProperty('--sheet-r', `${(r * (1 - p)).toFixed(2)}px`);
       s.style.setProperty('--sheet-inset', `${(maxInset * (1 - p)).toFixed(2)}px`);
       if (i === 0 && hero && !reduceMotion) hero.style.setProperty('--hero-p', p.toFixed(3));
@@ -238,7 +237,6 @@
     });
   });
 
-  /* Public API for page modules */
   window.BN = {
     STUDIO, reduceMotion, finePointer, clamp, fmtDate,
     onScroll: (fn) => { scrollFns.add(fn); requestScroll(); },
@@ -248,8 +246,6 @@
 
   /* ---------------------------------------------------------------
      08 · Adaptive pixel-dissolving cursor trail
-     Over dark sections: porcelain light + soft sage.
-     Over light sections: charcoal + muted olive / sage.
      --------------------------------------------------------------- */
   const canvas = document.getElementById('canvas-cursor');
   if (!canvas || reduceMotion) return;
@@ -267,7 +263,6 @@
   resize();
   resizeFns.add(resize);
 
-  // Pre-rendered glow sprites — index 0: for dark backgrounds, 1: for light
   const makeSprite = (stops) => {
     const S = 128;
     const c = document.createElement('canvas');
@@ -298,8 +293,8 @@
   const HEAD_ALPHA = [0.4, 0.5];
   const GLOW_ALPHA = [0.85, 0.7];
   const TONES = [
-    ['#FDFBF7', '#A9BBAB', '#586B5A'], // dark backgrounds
-    ['#161817', '#7D8B7F', '#586B5A'], // light backgrounds
+    ['#FDFBF7', '#A9BBAB', '#586B5A'],
+    ['#161817', '#7D8B7F', '#586B5A'],
   ];
   const PIXEL_ALPHA = [0.95, 0.72];
 
@@ -307,7 +302,6 @@
   const GLOW_END = 0.42;
   const PIXEL_START = 0.3;
 
-  // Fixed pool — slots are recycled via swap-remove, never re-allocated
   const MAX = 900;
   const pool = new Array(MAX);
   for (let i = 0; i < MAX; i++) {
@@ -336,7 +330,7 @@
   };
 
   window.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return; // keep scrolling on phones clean
+    if (e.pointerType === 'touch') return;
     const x = e.clientX, y = e.clientY;
     if (!pointer.inside) {
       pointer.px = x; pointer.py = y;
@@ -383,7 +377,6 @@
 
     ctx.clearRect(0, 0, W, H);
 
-    // Fluid light head — eases toward the cursor and fades when idle
     const idle = now - pointer.last;
     const targetA = pointer.inside && idle < 140 ? 1 : 0;
     head.a += (targetA - head.a) * (1 - Math.pow(0.86, k));
@@ -397,7 +390,6 @@
       ctx.drawImage(SPRITES[head.pal], head.x - r, head.y - r, r * 2, r * 2);
     }
 
-    // Physics + glow pass
     for (let i = 0; i < count;) {
       const p = pool[i];
       p.age += dt;
@@ -422,7 +414,6 @@
       i++;
     }
 
-    // Pixel dissolution pass — grouped by palette + tone (few state changes)
     for (let pal = 0; pal < 2; pal++) {
       for (let tone = 0; tone < 3; tone++) {
         ctx.fillStyle = TONES[pal][tone];

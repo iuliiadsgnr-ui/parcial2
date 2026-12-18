@@ -13,7 +13,7 @@
     const steps = Array.from(timeline.querySelectorAll('[data-step]'));
     onScroll(() => {
       const r = timeline.getBoundingClientRect();
-      const mark = window.innerHeight * 0.55; // reading line
+      const mark = window.innerHeight * 0.55;
       timeline.style.setProperty('--rail-p', clamp((mark - r.top) / r.height).toFixed(4));
       steps.forEach((s) => s.classList.toggle('is-active', s.getBoundingClientRect().top < mark));
     });
@@ -69,7 +69,6 @@
     plan.rows.forEach(([label, when, work, reviews]) => {
       html += `<div class="sprint__row" style="--cols:${cols}"><span class="sprint__label">${label}<small>${when}</small></span>`;
       work.forEach(([a, b]) => {
-        // the studio bar runs up to (not over) the review day
         const end = reviews.some(([r]) => r === b) && b > a ? b - 1 : b;
         html += `<span class="sprint__seg" style="grid-column:${a + 1} / ${end + 2}">${end - a >= 1 ? 'Sprint' : ''}</span>`;
       });
@@ -90,7 +89,6 @@
     if (focus) tab.focus();
     sprint.classList.add('is-switching');
     build(tab.dataset.plan);
-    // next frame: let the bars grow back in
     requestAnimationFrame(() => requestAnimationFrame(() => sprint.classList.remove('is-switching')));
   };
 

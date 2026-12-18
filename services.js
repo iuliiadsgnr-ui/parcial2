@@ -1,7 +1,7 @@
 /* =====================================================================
    BENTO NOIR — Services page: live scope estimator
    Tier + add-ons → running total, timeline and a pre-filled link to the
-   onboarding form on works.html (?tier=…&addons=…#start).
+   contact form on works.html (?tier=…&addons=…#start).
    ===================================================================== */
 (() => {
   'use strict';
@@ -24,7 +24,6 @@
   let tier = 'boutique';
   let shown = TIERS[tier].price;
 
-  // Count-up animation for the total
   let raf = 0;
   const animateTo = (target) => {
     cancelAnimationFrame(raf);
