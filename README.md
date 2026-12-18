@@ -48,3 +48,5 @@ Submissions only work on the deployed site (not when opening the file locally or
 - Add `data-theme="dark"` to any `.section` to invert it; the header capsule and the cursor trail switch palettes automatically.
 - Bootstrap is loaded only on `works.html`, before `styles.css`, so the Bento Noir rules win; `contact.css` maps Bootstrap's variables to the palette.
 - Everything respects `prefers-reduced-motion` (the glitch draws a single still frame).
+
+Contact form: Netlify Forms (name="contact")
