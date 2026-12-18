@@ -12,11 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/glitch.css">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
-  <script src="main.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+  <script src="assets/js/glitch.js" defer></script>
 </head>
 
 <body id="top">
@@ -72,22 +74,21 @@
 
           <figure class="hero__media" data-glow data-reveal="expand" style="--d: 150ms">
             <div class="media__stage" data-media-slot>
-              <!-- Future: mount a <canvas> shader or <video> showreel here -->
-              <div class="media__glow"></div>
-              <div class="media__grid"></div>
+              <!-- Editorial glitch: Canvas 2D, driven by assets/js/glitch.js -->
+              <div class="glitch" data-glitch aria-hidden="true">
+                <canvas></canvas>
+                <div class="glitch__scan"></div>
+              </div>
               <div class="media__spot"></div>
             </div>
             <span class="media__label media__label--tl">[ Media node · 01 ]</span>
             <span class="media__label media__label--tr">Shader / Showreel — reserved</span>
             <div class="media__center">
-              <button class="media__play" type="button" aria-label="Play showreel (coming soon)">
-                <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M13 8L1 15V1L13 8Z" fill="currentColor"/></svg>
-              </button>
               <span class="media__caption">Reel 2026 — in production</span>
             </div>
             <span class="media__label media__label--bl">00:00 / 01:24</span>
-            <span class="media__label media__label--br">WebGL · 60 FPS</span>
-            <figcaption class="visually-hidden">Reserved space for the studio showreel and interactive shader.</figcaption>
+            <span class="media__label media__label--br">Signal · 60 FPS</span>
+            <figcaption class="visually-hidden">Decorative animated glitch artwork; reserved space for the studio showreel.</figcaption>
           </figure>
 
           <div class="hero__intro" data-reveal style="--d: 650ms">
