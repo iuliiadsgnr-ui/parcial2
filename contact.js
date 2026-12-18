@@ -105,9 +105,12 @@
     if (form.querySelector('[name="bot-field"]').value) { showSuccess(); return; }
 
     setLoading(true);
+    // Local preview (file:// or localhost) has no Netlify behind it
+    const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     try {
       const body = new URLSearchParams(new FormData(form)).toString();
-      const res = await fetch('/', {
+      // Post to this page's own path: Netlify accepts form posts on any static page
+      const res = await fetch(location.pathname || '/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body,
@@ -117,12 +120,17 @@
       form.classList.remove('was-validated');
       updateCount();
       showSuccess();
-    } catch (err) {
-      console.warn('[Bento Noir] Contact form not sent:', err.message,
-        '— Netlify Forms only receives submissions on the deployed site.');
-      errorBox.hidden = false;
-    } finally {
       setLoading(false);
+    } catch (err) {
+      console.warn('[Bento Noir] AJAX submit failed:', err.message);
+      if (isLocal) {
+        errorBox.hidden = false;
+        setLoading(false);
+        return;
+      }
+      // Fallback: native POST straight to Netlify. It redirects back to
+      // /works.html?sent=1#start (the form's action), which shows the success panel.
+      HTMLFormElement.prototype.submit.call(form);
     }
   });
 })();
